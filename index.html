@@ -3,63 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>李同学 | 学术主页</title>
+<title>李同学 | 像素学术主页</title>
 <style>
+  @import url('https://cdn.jsdelivr.net/npm/zpix-pixel-font@latest/dist/zpix.min.css');
+
+  :root {
+    --bg: #0a1f18;          /* 深森林绿底色 */
+    --card-bg: #102e24;     /* 稍微亮一点的深绿卡片底 */
+    --text: #c9f2d8;        /* 复古荧光浅绿文字 */
+    --accent: #e8c872;      /* 暖沙金（标题/高亮） */
+    --muted: #6ea88b;       /* 暗绿次要文字 */
+    --border: #285947;      /* 像素边框绿 */
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    margin: 8vh auto;
-    padding: 0 6%;
-    max-width: 760px;
-    font: 18px/1.85 system-ui, -apple-system, sans-serif;
-    color: #e8f1ec;
-    background: #0d261e;
+    margin: 6vh auto;
+    padding: 0 5%;
+    max-width: 780px;
+    font-family: 'Zpix', 'Courier New', monospace;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text);
+    background-color: var(--bg);
+    /* 轻微的复古屏幕扫描线纹理 */
+    background-image: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.18) 50%
+    );
+    background-size: 100% 4px;
+    letter-spacing: 0.5px;
   }
+
+  .terminal-box {
+    background: var(--card-bg);
+    border: 4px solid var(--border);
+    box-shadow: 0 0 0 4px #06140f, 8px 8px 0 #040d0a;
+    padding: 32px 28px;
+  }
+
   header {
-    border-top: 6px solid #d4b483;
-    padding-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 4px dashed var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
   }
-  h1 {
-    font-size: 2.3em;
-    margin: 8px 0 4px 0;
-    color: #ffffff;
+
+  /* 像素小人头像容器 */
+  .avatar-frame {
+    width: 88px;
+    height: 88px;
+    background: #081812;
+    border: 4px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 4px 4px 0 #040d0a;
   }
-  .subtitle {
-    color: #a3bdb3;
-    margin: 0;
+
+  /* 纯 CSS 绘制像素小人（戴眼镜学者风） */
+  .pixel-avatar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+    position: relative;
+    transform: translate(-21px, -21px);
+    animation: bob 1.6s steps(2, end) infinite;
+    box-shadow:
+      /* 头发 */
+      12px 0 #e8c872, 18px 0 #e8c872, 24px 0 #e8c872, 30px 0 #e8c872,
+      6px 6px #e8c872, 12px 6px #e8c872, 18px 6px #e8c872, 24px 6px #e8c872, 30px 6px #e8c872, 36px 6px #e8c872,
+      6px 12px #e8c872, 36px 12px #e8c872,
+      /* 脸部 */
+      12px 12px #f2d5b8, 18px 12px #f2d5b8, 24px 12px #f2d5b8, 30px 12px #f2d5b8,
+      6px 18px #f2d5b8, 12px 18px #0a1f18, 18px 18px #6ce5e8, 24px 18px #f2d5b8, 30px 18px #0a1f18, 36px 18px #6ce5e8,
+      6px 24px #f2d5b8, 12px 24px #f2d5b8, 18px 24px #f2d5b8, 24px 24px #f2d5b8, 30px 24px #f2d5b8, 36px 24px #f2d5b8,
+      12px 30px #f2d5b8, 18px 30px #d48c70, 24px 30px #d48c70, 30px 30px #f2d5b8,
+      /* 身体/毛衣 */
+      12px 36px #3b8c6e, 18px 36px #e8c872, 24px 36px #e8c872, 30px 36px #3b8c6e,
+      6px 42px #3b8c6e, 12px 42px #3b8c6e, 18px 42px #3b8c6e, 24px 42px #3b8c6e, 30px 42px #3b8c6e, 36px 42px #3b8c6e;
   }
-  h2 {
-    font-size: 1.2em;
-    color: #d4b483;
-    border-bottom: 1px solid #23473a;
-    padding-bottom: 6px;
-    margin-top: 32px;
+
+  @keyframes bob {
+    0%, 100% { transform: translate(-21px, -21px); }
+    50% { transform: translate(-21px, -25px); }
   }
+
   small {
-    letter-spacing: 2px;
-    color: #d4b483;
-    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-size: 0.85em;
+    display: block;
+    margin-bottom: 6px;
   }
+
+  h1 {
+    font-size: 2.2em;
+    margin: 0 0 6px 0;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 #06140f;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.95em;
+  }
+
+  h2 {
+    font-size: 1.15em;
+    color: var(--accent);
+    margin: 28px 0 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h2::before {
+    content: ">";
+    color: var(--text);
+  }
+
   p {
-    margin: 12px 0;
+    margin: 8px 0;
+    min-height: 1.8em;
+  }
+
+  /* 闪烁的像素光标 */
+  .cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.1em;
+    background: var(--accent);
+    vertical-align: -2px;
+    margin-left: 4px;
+    animation: blink 0.8s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  /* 底部小按钮：重播打字机动画 */
+  .controls {
+    margin-top: 32px;
+    text-align: right;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.85em;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #040d0a;
+  }
+
+  button:hover {
+    background: #fff;
+  }
+
+  button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #040d0a;
   }
 </style>
 </head>
 <body>
+
+<div class="terminal-box">
   <header>
-    <small>ACADEMIC PROFILE</small>
-    <h1>李同学</h1>
-    <p class="subtitle">外国语学院 · 英语笔译方向</p>
+    <div class="avatar-frame" title="李同学像素头像">
+      <div class="pixel-avatar"></div>
+    </div>
+    <div>
+      <small>ACADEMIC PROFILE // LV.25</small>
+      <h1><span id="t-name"></span></h1>
+      <p class="subtitle"><span id="t-sub"></span></p>
+    </div>
   </header>
 
   <main>
     <h2>个人简介</h2>
-    <p>我是一名翻译专业研究生，关注人工智能如何影响译者的选择。</p>
+    <p><span id="t-bio"></span></p>
 
     <h2>研究兴趣</h2>
-    <p>语用学、语料库语言学、机器翻译评价</p>
+    <p><span id="t-interest"></span></p>
 
     <h2>课程项目</h2>
-    <p><strong>中英旅游文本翻译比较（课堂练习）</strong></p>
-    <p>我比较两种译文中地名和文化负载词的处理方式，记录不同译法对读者理解的影响。</p>
+    <p style="color:#ffffff;"><span id="t-proj-title"></span></p>
+    <p><span id="t-proj-desc"></span></p>
   </main>
+
+  <div class="controls">
+    <button onclick="startTyping()">↻ 重新播放</button>
+  </div>
+</div>
+
+<script>
+  const scriptLines = [
+    { id: 't-name', text: '李同学', speed: 120 },
+    { id: 't-sub', text: '外国语学院 · 英语笔译方向', speed: 55 },
+    { id: 't-bio', text: '我是一名翻译专业研究生，关注人工智能如何影响译者的选择。', speed: 40 },
+    { id: 't-interest', text: '语用学、语料库语言学、机器翻译评价', speed: 45 },
+    { id: 't-proj-title', text: '【中英旅游文本翻译比较（课堂练习）】', speed: 45 },
+    { id: 't-proj-desc', text: '我比较两种译文中地名和文化负载词的处理方式，记录不同译法对读者理解的影响。', speed: 35 }
+  ];
+
+  let timerIds = [];
+
+  function startTyping() {
+    // 清除之前的定时器
+    timerIds.forEach(id => clearTimeout(id));
+    timerIds = [];
+
+    // 清空内容并移除旧光标
+    scriptLines.forEach(item => {
+      document.getElementById(item.id).innerHTML = '';
+    });
+
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+
+    let lineIndex = 0;
+
+    function typeNextLine() {
+      if (lineIndex >= scriptLines.length) return;
+      const item = scriptLines[lineIndex];
+      const el = document.getElementById(item.id);
+      let charIndex = 0;
+      el.appendChild(cursor);
+
+      function typeChar() {
+        if (charIndex < item.text.length) {
+          cursor.insertAdjacentText('beforebegin', item.text[charIndex]);
+          charIndex++;
+          const tid = setTimeout(typeChar, item.speed);
+          timerIds.push(tid);
+        } else {
+          lineIndex++;
+          const tid = setTimeout(typeNextLine, 220);
+          timerIds.push(tid);
+        }
+      }
+      typeChar();
+    }
+
+    typeNextLine();
+  }
+
+  // 页面打开后自动开始打字
+  window.onload = startTyping;
+</script>
+
 </body>
 </html>
